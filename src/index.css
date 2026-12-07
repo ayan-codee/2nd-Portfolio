@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'bold';
+  src: url('../fonts/NeueMontreal-Bold.woff2');
+}
+@font-face {
+  font-family: 'normal';
+  src: url('../fonts/NeueMontreal-Regular.woff2');
+}
+@font-face {
+  font-family: 'italic';
+  src: url('../fonts/italic.woff2');
+}
+
+@layer base {
+  * {
+    font-family: 'normal', sans-serif;
+    text-transform: capitalize;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    overflow-x: hidden;
+    background-color: #faf0f0;
+    transition: background-color 1s, color 1s;
+  }
+  body.active {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+}
+
+.font-bold-custom { font-family: 'bold', sans-serif; }
+.font-normal-custom { font-family: 'normal', sans-serif; }
+.font-italic-custom { font-family: 'italic', serif; }
+
+@keyframes blurPulse {
+  0%, 100% { width: 300px; }
+  50% { width: 100%; }
+}
+.animate-blur-pulse {
+  animation: blurPulse 20s infinite 5s;
+}
+
+@keyframes waveBounce {
+  0%, 100% { transform: translateY(-10px); }
+  50% { transform: translateY(10px) scale(1.5); }
+}
+.animate-wave-bounce {
+  animation: waveBounce 3s infinite ease-in-out;
+}
+
+@keyframes glowRotate {
+  50% { rotate: -20deg; }
+}
+.service-item:hover::after {
+  animation: glowRotate 5s infinite;
+}
+
+.liquid-para {
+  filter: url(#para-liquid);
+}
+
+.text-m{
+ color: #8b0000;
+}
+.bg-m{
+ background-color: #8b0000;
+}
