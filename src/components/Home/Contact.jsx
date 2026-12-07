@@ -1,7 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import emailjs from "@emailjs/browser";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function Contact() {
+  const sectionRef = useRef();
   const formRef = useRef();
   const [formData, setFormData] = useState({
     name: "",
@@ -65,12 +71,30 @@ export default function Contact() {
     }
   };
 
+  useGSAP(
+    () => {
+      gsap.from(formRef.current, {
+        y: 80,
+        opacity: 0,
+        duration: 0.9,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 75%",
+          toggleActions: "play none none none",
+        },
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
     <section
+      ref={sectionRef}
       id="contact"
       className="relative my-10 mt-24 overflow-hidden rounded-[32px] bg-[#070707] px-6 py-12 text-white sm:px-10 sm:py-16"
     >
-
       <div className="relative z-10 mx-auto">
         <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
           <span className="rounded-full border border-white/20 bg-white/[0.04] px-5 py-2 text-xs uppercase tracking-[0.22em] text-white/85">
@@ -92,109 +116,106 @@ export default function Contact() {
                 <span className="text-white/95">Together.</span>
               </h2>
 
-               <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className="lg:col-span-7 mt-10 flex flex-col gap-6 rounded-[26px] border border-white/10 bg-[#111111] p-6 sm:p-10"
-          >
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div className="flex flex-col gap-2">
-                <label className="text-xs uppercase tracking-[0.18em] text-white/55">
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  placeholder="Ayan Ahmed"
-                  className="w-full rounded-xl border border-white/10 bg-[#1a1a1a] px-4 py-3.5 text-sm text-white placeholder-white/30 outline-none transition-colors duration-300 focus:border-[#ff4d4d]"
-                />
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <label className="text-xs uppercase tracking-[0.18em] text-white/55">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  name="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  placeholder="hello@email.com"
-                  className="w-full rounded-xl border border-white/10 bg-[#1a1a1a] px-4 py-3.5 text-sm text-white placeholder-white/30 outline-none transition-colors duration-300 focus:border-[#ff4d4d]"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <label className="text-xs uppercase tracking-[0.18em] text-white/55">
-                Subject
-              </label>
-              <input
-                type="text"
-                name="subject"
-                value={formData.subject}
-                onChange={handleChange}
-                placeholder="Project Inquiry"
-                className="w-full rounded-xl border border-white/10 bg-[#1a1a1a] px-4 py-3.5 text-sm text-white placeholder-white/30 outline-none transition-colors duration-300 focus:border-[#ff4d4d]"
-              />
-            </div>
-
-            <div className="flex flex-col gap-2">
-              <label className="text-xs uppercase tracking-[0.18em] text-white/55">
-                Message
-              </label>
-              <textarea
-                name="message"
-                required
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Tell me about your project..."
-                className="h-36 w-full resize-none rounded-xl border border-white/10 bg-[#1a1a1a] px-4 py-3.5 text-sm text-white placeholder-white/30 outline-none transition-colors duration-300 focus:border-[#ff4d4d]"
-              />
-            </div>
-
-            {status === "validation_error" && (
-              <p className="text-xs tracking-wide text-[#ff6b6b]">
-                Please fill in your name, email, and message.
-              </p>
-            )}
-
-            {status === "send_error" && (
-              <p className="text-xs tracking-wide text-[#ff6b6b]">
-                Something went wrong. Please try again.
-              </p>
-            )}
-
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              
-
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className={`group inline-flex items-center gap-3 rounded-full px-7 py-4 text-xs font-semibold uppercase tracking-widest text-white transition-all duration-300 cursor-pointer disabled:opacity-60 ${
-                  status === "sent"
-                    ? "bg-emerald-600 hover:bg-emerald-600"
-                    : "bg-[#8b0000] hover:-translate-y-0.5 hover:bg-white hover:text-black"
-                }`}
+              <form
+                ref={formRef}
+                onSubmit={handleSubmit}
+                className="lg:col-span-7 mt-10 flex flex-col gap-6 rounded-[26px] border border-white/10 bg-[#111111] p-6 sm:p-10"
               >
-                <span>
-                  {status === "sending"
-                    ? "Sending..."
-                    : status === "sent"
-                    ? "Sent Successfully"
-                    : "Send Message"}
-                </span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-sm transition-colors duration-300 group-hover:bg-[#8b0000] group-hover:text-white">
-                  →
-                </span>
-              </button>
-            </div>
-          </form>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div className="flex flex-col gap-2">
+                    <label className="text-xs uppercase tracking-[0.18em] text-white/55">
+                      Your Name
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      required
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Ayan Ahmed"
+                      className="w-full rounded-xl border border-white/10 bg-[#1a1a1a] px-4 py-3.5 text-sm text-white placeholder-white/30 outline-none transition-colors duration-300 focus:border-[#ff4d4d]"
+                    />
+                  </div>
 
+                  <div className="flex flex-col gap-2">
+                    <label className="text-xs uppercase tracking-[0.18em] text-white/55">
+                      Email Address
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="hello@email.com"
+                      className="w-full rounded-xl border border-white/10 bg-[#1a1a1a] px-4 py-3.5 text-sm text-white placeholder-white/30 outline-none transition-colors duration-300 focus:border-[#ff4d4d]"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label className="text-xs uppercase tracking-[0.18em] text-white/55">
+                    Subject
+                  </label>
+                  <input
+                    type="text"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    placeholder="Project Inquiry"
+                    className="w-full rounded-xl border border-white/10 bg-[#1a1a1a] px-4 py-3.5 text-sm text-white placeholder-white/30 outline-none transition-colors duration-300 focus:border-[#ff4d4d]"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label className="text-xs uppercase tracking-[0.18em] text-white/55">
+                    Message
+                  </label>
+                  <textarea
+                    name="message"
+                    required
+                    value={formData.message}
+                    onChange={handleChange}
+                    placeholder="Tell me about your project..."
+                    className="h-36 w-full resize-none rounded-xl border border-white/10 bg-[#1a1a1a] px-4 py-3.5 text-sm text-white placeholder-white/30 outline-none transition-colors duration-300 focus:border-[#ff4d4d]"
+                  />
+                </div>
+
+                {status === "validation_error" && (
+                  <p className="text-xs tracking-wide text-[#ff6b6b]">
+                    Please fill in your name, email, and message.
+                  </p>
+                )}
+
+                {status === "send_error" && (
+                  <p className="text-xs tracking-wide text-[#ff6b6b]">
+                    Something went wrong. Please try again.
+                  </p>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className={`group inline-flex items-center gap-3 rounded-full px-7 py-4 text-xs font-semibold uppercase tracking-widest text-white transition-all duration-300 cursor-pointer disabled:opacity-60 ${
+                      status === "sent"
+                        ? "bg-emerald-600 hover:bg-emerald-600"
+                        : "bg-[#8b0000] hover:-translate-y-0.5 hover:bg-white hover:text-black"
+                    }`}
+                  >
+                    <span>
+                      {status === "sending"
+                        ? "Sending..."
+                        : status === "sent"
+                        ? "Sent Successfully"
+                        : "Send Message"}
+                    </span>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-sm transition-colors duration-300 group-hover:bg-[#8b0000] group-hover:text-white">
+                      →
+                    </span>
+                  </button>
+                </div>
+              </form>
             </div>
 
             <div className="border-t border-white/10 pt-6">
@@ -220,8 +241,6 @@ export default function Contact() {
               </div>
             </div>
           </div>
-
-         
         </div>
       </div>
     </section>

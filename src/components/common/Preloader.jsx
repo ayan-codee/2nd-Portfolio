@@ -23,25 +23,24 @@ export default function Preloader() {
     }
   }, []);
 
-  useEffect(() => {
+useEffect(() => {
     if (isDone) return;
 
     const timer = setInterval(() => {
       setCount((prev) => {
-        if (isLoaded) {
-          if (prev >= 100) {
-            clearInterval(timer);
-            return 100;
-          }
-          return prev + 3 > 100 ? 100 : prev + 3;
+        if (!isLoaded) {
+          return prev < 90 ? prev + 1 : prev;
         }
+        if (prev >= 100) {
+          clearInterval(timer);
+          return 100;
+        }
+        return prev + 3 > 100 ? 100 : prev + 3;
       });
     }, 40);
 
     return () => clearInterval(timer);
-  }, [isLoaded, isDone]);
-
-
+  }, [isLoaded, isDone, setCount]);
   if (isDone) return null;
 
   
