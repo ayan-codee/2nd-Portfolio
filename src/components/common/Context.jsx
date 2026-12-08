@@ -3,6 +3,7 @@ import gsap from 'gsap/all';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import React, { createContext, useEffect, useRef, useState } from 'react'
 export const Allcontext = createContext();
+import ProjectData from '../../data/Projects.json'
 
 
 gsap.registerPlugin(ScrollTrigger)
@@ -68,7 +69,7 @@ const Context = ({ children }) => {
         <Allcontext.Provider value={{
             count,
             setCount, isLoaded, setIsLoaded, setIsDone, isDone, wrapperRef, layersRef, counterTextRef,
-            headerRef, heroSec
+            headerRef, heroSec, ProjectData
         }}>
             {children}
         </Allcontext.Provider>

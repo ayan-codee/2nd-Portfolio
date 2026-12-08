@@ -1,0 +1,55 @@
+[
+  {
+    "id": 1,
+    "num": "01",
+    "title": "K72.",
+    "description": "A bold digital experience for a Montreal-based creative agency.",
+    "longDescription": "Built a high-impact agency showcase featuring fluid scroll choreography, editorial typography, and smooth transitions powered by GSAP. Designed to highlight studio case studies with strong visual pacing and responsive layouts across desktop and mobile screens.",
+    "image": "/images/k72.png",
+    "liveUrl": "https://k72-agence.vercel.app",
+    "tags": ["React", "Tailwind", "GSAP"]
+  },
+  {
+    "id": 2,
+    "num": "02",
+    "title": "viv Production.",
+    "description": "An immersive digital experience for a luxury architecture studio.",
+    "longDescription": "Crafted an atmospheric portfolio for a luxury architecture studio focused on spatial storytelling, clean visual hierarchy, and motion-driven section reveals. Structured to let visitors browse architectural work effortlessly while keeping media sharp and fast-loading.",
+    "image": "/images/viv.png",
+    "liveUrl": "https://viv-eight.vercel.app",
+    "tags": ["React", "Tailwind", "GSAP"]
+  },
+  {
+    "id": 3,
+    "num": "03",
+    "title": "Donut.",
+    "category": "Bakery & Food",
+    "description": "A playful digital experience for an artisanal bakery.",
+    "longDescription": "Designed an inviting, colorful storefront experience for an artisanal bakery with clear product highlights, approachable branding, and interactive UI touches. Focused on appetizing visual presentation and intuitive navigation using semantic HTML, custom CSS, and vanilla JavaScript.",
+    "image": "/images/donut.png",
+    "liveUrl": "https://donut-delta-ten.vercel.app/",
+    "tags": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "id": 4,
+    "num": "04",
+    "title": "Vertzure.",
+    "category": "Landscape & Garden",
+    "description": "A fresh and modern experience for a lawn care brand.",
+    "longDescription": "Created a clean, nature-inspired web presence for a lawn care and landscaping brand that clearly presents service offerings and builds trust. Built with responsive layout structure and interactive DOM behavior in JavaScript for smooth browsing across screen sizes.",
+    "image": "/images/vertzure.png",
+    "liveUrl": "https://vertdure-garden.vercel.app/",
+    "tags": ["HTML", "CSS", "JavaScript"]
+  },
+  {
+    "id": 5,
+    "num": "05",
+    "title": "Sushi Japanese.",
+    "category": "Restaurant",
+    "description": "An elegant digital presence inspired by Japanese cuisine.",
+    "longDescription": "Developed a refined restaurant website inspired by Japanese aesthetics, balancing calm spacing, distinct menu/brand sections, and responsive typography. Focused on creating an authentic dining mood online with clean frontend structure and interactive elements.",
+    "image": "/images/sushi.png",
+    "liveUrl": "https://sushi-tau-hazel.vercel.app/",
+    "tags": ["HTML", "CSS", "JavaScript"]
+  }
+]

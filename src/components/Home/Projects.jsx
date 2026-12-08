@@ -1,7 +1,9 @@
-import { useRef } from "react";
+import { useContext, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { Allcontext } from "../common/Context";
+import { Link } from "react-router-dom";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,51 +30,7 @@ const SplitChars = ({ text}) => {
 export default function Projects() {
   const sectionRef = useRef(null);
 
-  const projects = [
-    {
-      num: "01",
-      title: "K72.",
-      description: "A bold digital experience for a Montreal-based creative agency.",
-      image: "/images/k72.png",
-      liveUrl: "https://k72-agence.vercel.app",
-      tags: ["React", "Tailwind", "GSAP"],
-    },
-    {
-      num: "02",
-      title: "viv Production.",
-      description: "An immersive digital experience for a luxury architecture studio.",
-      image: "/images/viv.png",
-      liveUrl: "https://viv-eight.vercel.app",
-      tags: ["React", "Tailwind", "GSAP"],
-    },
-    {
-      num: "03",
-      title: "Donut.",
-      category: "Bakery & Food",
-      description: "A playful digital experience for an artisanal bakery.",
-      image: "/images/donut.png",
-      liveUrl: "https://donut-delta-ten.vercel.app/",
-      tags: ["HTML", "CSS", "JavaScript"],
-    },
-    {
-      num: "04",
-      title: "Vertzure.",
-      category: "Landscape & Garden",
-      description: "A fresh and modern experience for a lawn care brand.",
-      image: "/images/vertzure.png",
-      liveUrl: "https://vertdure-garden.vercel.app/",
-      tags: ["HTML", "CSS", "JavaScript"],
-    },
-    {
-      num: "05",
-      title: "Sushi Japanese.",
-      category: "Restaurant",
-      description: "An elegant digital presence inspired by Japanese cuisine.",
-      image: "/images/sushi.png",
-      liveUrl: "https://sushi-tau-hazel.vercel.app/",
-      tags: ["HTML", "CSS", "JavaScript"],
-    },
-  ];
+ const {ProjectData} = useContext(Allcontext);
 
   useGSAP(
     () => {
@@ -129,15 +87,6 @@ export default function Projects() {
               duration: 1.1,
               ease: "power4.inOut",
             }
-          )
-          .from(
-            img,
-            {
-              scale: 1.25,
-              duration: 1.3,
-              ease: "power3.out",
-            },
-            "<"
           )
           .from(
             titleChars,
@@ -211,18 +160,18 @@ export default function Projects() {
 
       {/* Projects Grid */}
       <div className="grid grid-cols-1 h-full gap-x-8 gap-y-20 md:grid-cols-2">
-        {projects.map((project) => (
+        {ProjectData.map((project) => (
           <article key={project.num} className="project-card group">
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="project-img-wrap relative mb-7 block aspect-[1/1] w-full "
+              className="project-img-wrap relative  mb-7 block aspect-[1/1] w-full "
             >
               <img
                 src={project.image}
                 alt={project.title}
-                className="project-img w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                className="project-img w-full h-full object-cover object-top  transition-transform duration-700 ease-out "
               />
             </a>
 
@@ -239,12 +188,14 @@ export default function Projects() {
             </div>
 
             <div className="project-btns flex gap-3 mt-6">
+              <Link to={`/project/${project.id}`}>
               <button className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-white/20 px-6 py-3 text-sm uppercase tracking-widest text-white transition-all duration-300 hover:border-red-900 hover:bg-red-900">
                 More Info
                 <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
                   ↗
                 </span>
               </button>
+              </Link>
               <a
                 href={project.liveUrl}
                 target="_blank"

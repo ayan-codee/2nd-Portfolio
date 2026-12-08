@@ -1,6 +1,5 @@
 export default function Skills() {
   const skills = [
-    
     {
       name: "HTML5",
       category: "Frontend",
