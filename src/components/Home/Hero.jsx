@@ -9,7 +9,7 @@ const Hero = () => {
       <div ref={heroSec} className="blur-up w-[300px] h-[300px] lg:bg-[#8b0000] md:bg-none blur-[50px] absolute -top-[390px] left-1/2 -translate-x-1/2 -z-10 rounded-full animate-blur-pulse will-change-[filter,transform]"></div>
 
       <div  className="image-container group bg-[#8b0000] md:w-full  lg:w-[500px] lg:rounded-t-full flex items-end justify-center relative transition-all duration-1000 overflow-hidden">
-        <img src="me2.png" alt="Ayan Ahmed" className="md:h-[550px] object-contain grayscale group-hover:grayscale-0 transition-all duration-1000"/>
+        <img src="ayan.png" alt="Ayan Ahmed" className="md:h-[550px] object-contain grayscale group-hover:grayscale-0 transition-all duration-1000"/>
       </div>
 
       <div className="hero-text px-3 -mt-2">

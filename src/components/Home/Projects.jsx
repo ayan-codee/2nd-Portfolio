@@ -50,7 +50,7 @@ export default function Projects() {
       title: "Donut.",
       category: "Bakery & Food",
       description: "A playful digital experience for an artisanal bakery.",
-      image: "/images/Untitled design (13).png",
+      image: "/images/donut.png",
       liveUrl: "https://donut-delta-ten.vercel.app/",
       tags: ["HTML", "CSS", "JavaScript"],
     },
@@ -59,7 +59,7 @@ export default function Projects() {
       title: "Vertzure.",
       category: "Landscape & Garden",
       description: "A fresh and modern experience for a lawn care brand.",
-      image: "/images/Untitled design (12).png",
+      image: "/images/vertzure.png",
       liveUrl: "https://vertdure-garden.vercel.app/",
       tags: ["HTML", "CSS", "JavaScript"],
     },
@@ -68,7 +68,7 @@ export default function Projects() {
       title: "Sushi Japanese.",
       category: "Restaurant",
       description: "An elegant digital presence inspired by Japanese cuisine.",
-      image: "/images/Untitled design (11).png",
+      image: "/images/sushi.png",
       liveUrl: "https://sushi-tau-hazel.vercel.app/",
       tags: ["HTML", "CSS", "JavaScript"],
     },
@@ -217,12 +217,12 @@ export default function Projects() {
               href={project.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="project-img-wrap relative mb-7 block aspect-[1/1] w-full overflow-hidden"
+              className="project-img-wrap relative mb-7 block aspect-[1/1] w-full "
             >
               <img
                 src={project.image}
                 alt={project.title}
-                className="project-img w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                className="project-img w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </a>
 
