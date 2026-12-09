@@ -1,9 +1,19 @@
-import { useState, useEffect, useRef, useContext } from "react";
+import { useEffect, useContext } from "react";
 import gsap from "gsap";
 import { Allcontext } from "./Context";
 
 export default function Preloader() {
- const { count, setCount,isLoaded,setIsLoaded,setIsDone,isDone,wrapperRef,layersRef,counterTextRef} = useContext(Allcontext);
+  const {
+    count,
+    setCount,
+    isLoaded,
+    setIsLoaded,
+    setIsDone,
+    isDone,
+    wrapperRef,
+    layersRef,
+    counterTextRef,
+  } = useContext(Allcontext);
 
   const layers = [
     "bg-[#070707]",
@@ -16,14 +26,15 @@ export default function Preloader() {
   useEffect(() => {
     if (document.readyState === "complete") {
       setIsLoaded(true);
-    } else {
-      const onLoad = () => setIsLoaded(true);
-      window.addEventListener("load", onLoad, { once: true });
-      return () => window.removeEventListener("load", onLoad);
+      return;
     }
-  }, []);
 
-useEffect(() => {
+    const onLoad = () => setIsLoaded(true);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
+  }, [setIsLoaded]);
+
+  useEffect(() => {
     if (isDone) return;
 
     const timer = setInterval(() => {
@@ -35,42 +46,43 @@ useEffect(() => {
           clearInterval(timer);
           return 100;
         }
-        return prev + 3 > 100 ? 100 : prev + 3;
+        return Math.min(100, prev + 3);
       });
     }, 40);
 
     return () => clearInterval(timer);
   }, [isLoaded, isDone, setCount]);
-  if (isDone) return null;
 
-  
+ if(isDone) return null;
 
   return (
     <div
       ref={wrapperRef}
-      className="fixed inset-0 z-[999] pointer-events-none overflow-hidden"
+      className="fixed top-0 left-0 z-[999] h-dvh w-screen overflow-hidden pointer-events-none select-none"
     >
-      {/* 5 stacked layers jo 100% ke baad stagger mein upar jayengi */}
-      <div className="absolute inset-0 flex">
+      {/* 5 stacked vertical columns */}
+      <div className="grid h-full w-full grid-cols-5">
         {layers.map((bgClass, idx) => (
           <div
             key={bgClass}
             ref={(el) => {
               layersRef.current[idx] = el;
             }}
-            className={`h-full flex-1 ${bgClass}`}
+            className={`h-full w-full will-change-transform ${bgClass}`}
           />
         ))}
       </div>
 
-      {/* Beech ka percentage counter */}
+      {/* Center percentage counter */}
       <div
         ref={counterTextRef}
-        className="relative z-10 flex h-full w-full items-center justify-center text-white"
+        className="pointer-events-none absolute inset-0 z-10 flex h-full w-full items-center justify-center px-4 text-white will-change-transform"
       >
-        <div className="text-[clamp(7rem,10vw,15rem)] font-light leading-none">
-          {String(count).padStart(2, "0")}
-          <span className="font-italic-custom text-[#ff4d4d] text-5xl">%</span>
+        <div className="inline-flex items-baseline justify-center tabular-nums text-[clamp(5rem,15vw,15rem)] font-light leading-none">
+          <span>{String(count).padStart(2, "0")}</span>
+          <span className="font-italic-custom ml-1 text-3xl sm:text-5xl text-[#ff4d4d]">
+            %
+          </span>
         </div>
       </div>
     </div>

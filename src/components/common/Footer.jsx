@@ -1,9 +1,13 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap/all";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function Footer() {
+  const footerRef = useRef(null);
+
   const navLinks = [
     { name: "Home", href: "#home" },
     { name: "Projects", href: "#projects" },
@@ -11,6 +15,8 @@ export default function Footer() {
     { name: "Skills", href: "#skills" },
     { name: "Contact", href: "#contact" },
   ];
+
+  const {pathname} = useLocation();
 
   const socials = [
     { name: "GitHub", href: "https://github.com/ayan-codee" },
@@ -34,11 +40,11 @@ export default function Footer() {
         end:"bottom bottom",
         scrub:5
       }
-    })
+    },{scope: footerRef})
   })
 
   return (
-    <footer className="relative footer mt-24 overflow-hidden rounded-t-[32px]  px-6 pt-14 pb-8 text-white sm:px-12 sm:pt-16">
+    <footer ref={footerRef} className="relative footer mt-24 overflow-hidden rounded-t-[32px]  px-6 pt-14 pb-8 text-white sm:px-12 sm:pt-16">
 
 <div className="flex justify-end items-end w-full h-full absolute bottom-0 left-0">
 
