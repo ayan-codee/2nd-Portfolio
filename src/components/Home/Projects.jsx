@@ -189,7 +189,7 @@ export default function Projects() {
 
             <div className="project-btns flex gap-3 mt-6">
               <Link to={`/project/${project.id}`}>
-              <button className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-white/20 px-6 py-3 text-sm uppercase tracking-widest text-white transition-all duration-300 hover:border-red-900 hover:bg-red-900">
+              <button className="cursor-pointer group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-white/20 px-6 py-3 text-sm uppercase tracking-widest text-white transition-all duration-300 hover:border-red-900 hover:bg-red-900">
                 More Info
                 <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
                   ↗
@@ -200,7 +200,7 @@ export default function Projects() {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full border border-white/20 px-6 py-3 text-sm uppercase tracking-widest text-red-900 transition-all duration-300 hover:border-red-900 bg-white"
+                className=" relative group inline-flex items-center gap-4 overflow-hidden rounded-full border border-white/20 px-6 py-3 text-sm uppercase tracking-widest text-red-900 transition-all duration-300 hover:border-red-900 bg-white"
               >
                 View Live
                 <span className="text-lg transition-transform duration-300 group-hover:translate-x-1">
